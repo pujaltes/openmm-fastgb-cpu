@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: fastgb-ci
+          create-args: >-
+            python=3.12
+            openmm>=8.2
+            numpy
+            pytest
+            cmake
+            ninja
+            scikit-build-core
+            gxx_linux-64
+            binutils
+
+      - name: Build plugin and kbench
+        run: |
+          cmake -S . -B build -G Ninja -DFASTGB_BUILD_TOOLS=ON
+          cmake --build build
+          pip install --no-build-isolation --no-deps -e .
+
+      - name: Run test suite
+        run: |
+          pytest -v -m "not slow"

@@ -1,0 +1,10 @@
+build/
+install/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.so
+python/fastgb/libFastGB.so
+.DS_Store

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["scikit-build-core>=0.9", "cmake>=3.17", "ninja"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "openmm-fastgb-cpu"
+version = "0.1.0"
+description = "Compiled AVX-512 implicit-solvent GB, nonbonded, bonded, and LangevinMiddle plugin for OpenMM (CPU/Reference)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Repository = "https://github.com/pujaltes/openmm-fastgb-cpu"
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+plot = ["matplotlib>=3.6"]
+
+[tool.scikit-build]
+wheel.packages = ["python/fastgb"]
+cmake.build-type = "Release"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: long statistical or large-system tests (deselect with '-m \"not slow\"')",
+]
