@@ -170,7 +170,7 @@ def test_rejects_structure(name):
 @pytest.mark.parametrize("xml", ["gbn.xml", "obc1.xml"])
 def test_rejects_other_models(xml):
     top, _ = load_pdb("edge9")
-    s = ForceField("amber/protein.ff14SBonlysc.xml", f"implicit/{xml}").createSystem(top)
+    s = ForceField("amber14/protein.ff14SB.xml", f"implicit/{xml}").createSystem(top)
     with pytest.raises(fastgb.FastGBError):
         fastgb.convert(s, impl="reference")
 

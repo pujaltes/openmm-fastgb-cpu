@@ -69,7 +69,7 @@ def _make_obc2_system(pdb_path: Path, cutoff_nm: float = 1.6):
     L = max(span + cutoff_nm + 0.5, 2.0 * cutoff_nm * 1.005)
     box = [Vec3(L, 0, 0), Vec3(0, L, 0), Vec3(0, 0, L)] * unit.nanometer
     pdb.topology.setPeriodicBoxVectors(box)
-    ff = ForceField("amber/protein.ff14SBonlysc.xml", "implicit/obc2.xml")
+    ff = ForceField("amber14/protein.ff14SB.xml", "implicit/obc2.xml")
     system = ff.createSystem(
         pdb.topology,
         nonbondedMethod=CutoffPeriodic,

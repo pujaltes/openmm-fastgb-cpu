@@ -238,7 +238,7 @@ def make_peptide_system(
     if model in ("gbsaobc", "obc2xml"):
         if model == "gbsaobc" and kappa != 0.0:
             raise ValueError("GBSAOBCForce does not support nonzero kappa")
-        ff = ForceField("amber/protein.ff14SBonlysc.xml", "implicit/obc2.xml")
+        ff = ForceField("amber14/protein.ff14SB.xml", "implicit/obc2.xml")
         s = ff.createSystem(
             top,
             implicitSolventKappa=kappa / unit.nanometer,
@@ -276,7 +276,7 @@ def make_peptide_system(
             s.removeForce(idx)
             s.addForce(gb)
     elif model == "gbn2":
-        ff = ForceField("amber/protein.ff14SBonlysc.xml", "implicit/gbn2.xml")
+        ff = ForceField("amber14/protein.ff14SB.xml", "implicit/gbn2.xml")
         s = ff.createSystem(top, implicitSolventKappa=kappa / unit.nanometer, **kw)
         if not sa:
             idx, cgb = next((i, f) for i, f in enumerate(s.getForces()) if isinstance(f, CustomGBForce))
@@ -297,7 +297,7 @@ def make_peptide_system(
             s.removeForce(idx)
             s.addForce(gb)
     elif model == "gb99dms":
-        ff = ForceField("amber/protein.ff14SBonlysc.xml")
+        ff = ForceField("amber14/protein.ff14SB.xml")
         s = ff.createSystem(top, **kw)
         nb = next(f for f in s.getForces() if isinstance(f, openmm.NonbondedForce))
         nb.setReactionFieldDielectric(1.0)
